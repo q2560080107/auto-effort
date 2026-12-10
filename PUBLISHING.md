@@ -106,3 +106,9 @@ git push origin v1.3.0
 - awesome-dsh-plugin：PR https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22258（文件 data/plugins/q2560080107__auto-effort.yml）
 - dsh-plugin.org：Issue https://github.com/dshplugin/dsh-plugin-hub/issues/1078
 - 已满足要求：公开仓库、dsh-plugin topic、README 收录声明、CLI 安装命令、根 package.json、apply(ctx)、MIT、npm 包
+
+## 收录状态（2026-12-11 04:50）
+
+- **dsh-plugin.org：已收录** — 详情页 https://dsh-plugin.org/zh/plugins/q2560080107/auto-effort（Issue #1078 已关闭，维护者确认符合条件，下一轮扫描进入目录）；有 npm 包，可进入 DSH 内「插件中心」。
+- **awesome-dsh-plugin：PR #22258 审核中** — Submission gate 唯一失败原因是仓库年龄 0.1 天 < 1 天；仓库创建于 2026-12-10T13:28:44Z，预计 2026-12-11T13:28:44Z（本地 21:28）后自动转绿，无需重新提交。
+- npm：auto-effort@1.3.1 为 latest。
