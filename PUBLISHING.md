@@ -125,3 +125,22 @@ git push origin v1.3.1
 - **awesome-dsh-plugin：PR #22258 审核中** — Submission gate 唯一失败原因是仓库年龄 0.1 天 < 1 天；仓库创建于 2026-12-10T13:28:44Z，预计 2026-12-11T13:28:44Z（本地 21:28）后自动转绿，无需重新提交。
 - **测试证据图（规则 5）**：`docs/submission/auto-effort-selftest.png`（自检 84/84 + status 加载状态 + 最近定档日志），已加入 README「测试证据」一栏；下次更新 PR/Issue 时附 GitHub 原始链接。
 - npm：auto-effort@1.3.1 为 latest。
+
+## 插件市场矩阵（2026-12-11 更新）
+
+| 市场 / 目录 | 入口 | 状态 |
+| --- | --- | --- |
+| dsh-plugin.org | https://dsh-plugin.org/zh/submit | ✅ 已收录（Issue #1078 关闭确认） |
+| awesome-dsh-plugin（DSH 内置市场数据源） | https://github.com/awesome-dsh-plugin/awesome-dsh-plugin | ⏳ PR #22258，仅差仓库满 1 天；合并后 dsh-market（12,000+ 插件）、awesome-dsh-plugin.com、dshmarket.com 自动同步 |
+| dsh.so（35,902 artifacts，dshbase 主数据源） | https://github.com/dsh-so/dsh-plugin-submissions/issues | ⏳ Issue #39 |
+| dshbase.com | https://github.com/ylwl1997/dshbase/issues | ⏳ Issue #370 |
+| dshget.com | https://github.com/bobby-sheng/dshget-data/issues | ⏳ Issue #16 |
+| dshmarketplace.dev | https://dshmarketplace.dev/submit | ⏳ Issue #34 + dsh-plugin topic 同步 |
+| dshpluginhub.dev | https://dshpluginhub.dev/zh/submit | 🔁 每日同步 GitHub dsh-plugin topic（已加）；候选提交需 GitHub 登录 |
+| DshMarketPlace/awesome-dsh-plugin（精选榜） | https://github.com/DshMarketPlace/awesome-dsh-plugin | 可选：PR 到 data/curated.yml，需 
+pm test |
+| 知乎 AI Works「DSH 插件」专区 | 知乎 AI Works 广场 | 需作者本人知乎账号（用户操作） |
+| LINUX DO | https://linux.do | 可选：发自我介绍帖可拿 DshMarketPlace「verified」标记（用户操作） |
+| dsh-plugin-shop / DSH-Plugins-Marketplace 等应用内市场 | 自动抓 GitHub topic | 🔁 自动 |
+
+投稿纪律：均附 docs/submission/auto-effort-selftest.png 测试证据（工作区规则 5）。
