@@ -100,3 +100,9 @@ git push origin v1.3.0
   旧版本 tag 的失败运行已删除。以后推 * tag：跑自检 → 若版本已存在则跳过 → 否则 npm publish。
 - DSH 市场索引：https://raw.githubusercontent.com/q2560080107/auto-effort/main/market/index.json
 - 安全提醒：当前 NPM_TOKEN 为 bypass-2FA token（7 天有效），建议到期前改用 npm Trusted Publishing（OIDC）。
+
+## 社区目录投稿状态（2026-12-10）
+
+- awesome-dsh-plugin：PR https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22258（文件 data/plugins/q2560080107__auto-effort.yml）
+- dsh-plugin.org：Issue https://github.com/dshplugin/dsh-plugin-hub/issues/1078
+- 已满足要求：公开仓库、dsh-plugin topic、README 收录声明、CLI 安装命令、根 package.json、apply(ctx)、MIT、npm 包
