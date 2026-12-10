@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +20,19 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: selftest
         run: npm test
+      - name: check whether this version is already published
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view auto-effort@"$VERSION" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "auto-effort@$VERSION already published — skip npm publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: publish to npm
+        if: steps.check.outputs.published == 'false'
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
