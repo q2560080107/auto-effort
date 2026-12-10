@@ -148,6 +148,8 @@ npm pack --dry-run           # 确认包里只有代码/文档，没有日志
 | `cordis.patch.yml` | bundle patch：`insert` 一行插件与默认 config |
 | `selftest.mjs` | 假 ctx / 假 agents / 假 llm 的单元自检（**84 条断言**，`npm test` 或 `node selftest.mjs`） |
 | `update.mjs` | 在线更新检查/便利升级（`--check` / `--apply`，默认查 npm latest） |
+| `PUBLISHING.md` | 维护者发布指南（npm / GitHub / DSH 插件市场索引） |
+| `market/index.json` | DSH 插件市场索引（format 1），指向 npm 上的 `auto-effort` |
 | `.gitignore` | 排除运行时日志、状态文件与依赖/打包产物（公开仓库用） |
 | `LICENSE` | MIT 许可证 |
 | `boot.log` / `decisions.log` | 运行时产物（首次运行后生成），**不要提交进仓库** |
@@ -258,6 +260,8 @@ npm pack --dry-run           # 确认包里只有代码/文档，没有日志
 插件自身也会在启动时异步检查（`updateCheck: true`）：有新版本记 `boot.log` 的 `update-available`，`status.mjs` 显示「⬆ 发现新版本 x.y.z」；离线或还没发布时只记 `update-check-failed`，不影响使用。想关掉：`updateCheck: false` 或环境变量 `DSH_SUBAGENT_EFFORT_UPDATE_CHECK=false`。
 
 > `--apply` 需要本机有 npm 与 tar；失败时会打印手动更新指引。
+
+> 维护者发版/投稿到 npm、GitHub、DSH 插件市场的完整步骤见 [`PUBLISHING.md`](./PUBLISHING.md)；市场索引在 `market/index.json`。
 
 ## 安装
 

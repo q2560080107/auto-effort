@@ -29,6 +29,10 @@ npm whoami                 # 确认已登录且是 auto-effort 的 owner
 npm publish --access public
 ```
 
+> 自动化：仓库里已带 `.github/workflows/publish.yml`。在 GitHub 仓库
+> Settings → Secrets → Actions 里加 `NPM_TOKEN`，之后每次推送 `v*` tag
+> 就会自动跑自检并发布——你只需要 `git tag v1.3.0 && git push origin v1.3.0`。
+
 - 包名 `auto-effort` 目前是空闲的（已确认 registry 404）；发布后即占用，请尽快认领。
 - 若名称被占用：改 `package.json` 的 `name`（如 `@yourname/auto-effort`），
   同时更新 `index.js` 的 `DEFAULT_UPDATE_URL`、`update.mjs` 的 `DEFAULT_URL`、`market/index.json`。
