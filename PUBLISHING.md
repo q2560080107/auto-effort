@@ -51,14 +51,17 @@ npm publish --access public
 ## 2. 发布到 GitHub
 
 仓库建议名：`auto-effort`（或 `AutoEffort`）。本地仓库已初始化并提交（见终端输出）。
-首次推送：
+首次推送（**用 SSH，HTTPS 会被运营商 reset**）：
 
 ```powershell
-git remote add origin https://github.com/q2560080107/auto-effort.git
+git remote add origin git@github.com:q2560080107/auto-effort.git
 git push -u origin main
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.3.1
+git push origin v1.3.1
 ```
+
+> 本机 `~/.ssh/config` 已配置 `github.com → ssh.github.com:443`，`ssh -T git@github.com` 可验证；
+> 如果 remote 还是 HTTPS，先 `git remote set-url origin git@github.com:q2560080107/auto-effort.git`。
 
 然后在仓库 Settings 里确认：
 - 仓库公开（public）；
