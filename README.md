@@ -6,6 +6,20 @@
 >
 > **给 DSH 子代理装一个「自动推理档位」**：每个子代理按任务书难度自动选择 reasoning effort（off → minimal → low → medium → high → xhigh → max），主会话完全不受影响。
 
+## 一键安装
+
+```bash
+dsh plugin --profile web add auto-effort
+```
+
+> 桌面 profile 等价命令：`dsh plugin --profile desktop add auto-effort`。
+> 也可以用仓库自带脚本：`node install.mjs`（幂等安装到 desktop profile）。
+> 安装后重启一次 DSH 加载插件，之后所有改动热生效。
+
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 ## 产品介绍
 
 **一句话**：让子代理「该省省、该狠狠」——读文件、列函数这类任务自动降到低档，架构设计、复杂重构自动给到高档。对外分享时英文名就叫 **AutoEffort**（包标识 `auto-effort`）。
