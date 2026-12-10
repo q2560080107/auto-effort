@@ -116,6 +116,10 @@
  * - npm 包名改为 **auto-effort**（原 dsh-subagent-effort，短且好记）；
  * - 插件 id / cordis patch id 仍为 `dsh-subagent-effort`（保持 entryId 稳定，热重载不受影响）；
  * - 在线更新源改为 registry.npmjs.org/auto-effort。
+ *
+ * v1.3.1（正式发布）：
+ * - 已发布 npm `auto-effort@1.3.0/1.3.1` 与 GitHub 仓库；
+ * - package.json 补 homepage / repository / bugs，npm 页面可直接跳转源码。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -125,7 +129,7 @@ const PLUGIN_DIR = path.dirname(fileURLToPath(import.meta.url));
 const LOG_DIR = resolveLogDir(process.env.DSH_SUBAGENT_EFFORT_LOG_DIR);
 
 export const name = "auto-effort";
-const VERSION = "1.3.0";
+const VERSION = "1.3.1";
 
 /** 在线更新检查（v1.2.0）：默认查 npm registry 的 latest；可被 updateUrl 配置覆盖。 */
 const DEFAULT_UPDATE_URL = "https://registry.npmjs.org/auto-effort/latest";

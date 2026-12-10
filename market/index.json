@@ -63,8 +63,8 @@
       },
       "versions": [
         {
-          "version": "1.3.0",
-          "publishTimestamp": 1796907037,
+          "version": "1.3.1",
+          "publishTimestamp": 1796909378,
           "source": {
             "type": "npm"
           },
@@ -72,7 +72,11 @@
             "dsh": ">=0.2.0"
           }
         }
-      ]
+      ],
+      "homepage": "https://github.com/q2560080107/auto-effort",
+      "repository": {
+        "url": "https://github.com/q2560080107/auto-effort"
+      }
     }
   ]
 }

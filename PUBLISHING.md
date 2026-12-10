@@ -31,7 +31,7 @@ npm publish --access public
 
 > 自动化：仓库里已带 `.github/workflows/publish.yml`。在 GitHub 仓库
 > Settings → Secrets → Actions 里加 `NPM_TOKEN`，之后每次推送 `v*` tag
-> 就会自动跑自检并发布——你只需要 `git tag v1.3.0 && git push origin v1.3.0`。
+> 就会自动跑自检并发布——你只需要 `git tag v1.3.1 && git push origin v1.3.0`。
 
 - 包名 `auto-effort` 目前是空闲的（已确认 registry 404）；发布后即占用，请尽快认领。
 - 若名称被占用：改 `package.json` 的 `name`（如 `@yourname/auto-effort`），
@@ -45,7 +45,7 @@ npm publish --access public
 首次推送：
 
 ```powershell
-git remote add origin https://github.com/<你的账号>/auto-effort.git
+git remote add origin https://github.com/q2560080107/auto-effort.git
 git push -u origin main
 git tag v1.3.0
 git push origin v1.3.0
@@ -64,7 +64,7 @@ git push origin v1.3.0
 
 1. 把 `market/index.json` 放到任意 https 静态地址：
    - 最简单：推 GitHub 后用 raw 地址，例如
-     `https://raw.githubusercontent.com/<你的账号>/auto-effort/main/market/index.json`
+     `https://raw.githubusercontent.com/q2560080107/auto-effort/main/market/index.json`
    - 或者自己域名/对象存储（必须 https、无鉴权）。
 2. 在 DSH **设置 → 插件市场 → 索引源** 里添加这个 URL；
 3. 用户在「发现」里即可看到 AutoEffort，点击安装（内部按 `auto-effort@版本` 从 npm 安装）；

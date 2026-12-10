@@ -1,6 +1,8 @@
-# 自动调节子代理推理强度（English name: **AutoEffort**） · v1.3.0
+# 自动调节子代理推理强度（English name: **AutoEffort**） · v1.3.1
 
 > 插件包名：`auto-effort` · 插件 id：`dsh-subagent-effort` · 中文名：自动调节子代理推理强度 · 英文名：AutoEffort
+>
+> npm: https://www.npmjs.com/package/auto-effort · GitHub: https://github.com/q2560080107/auto-effort
 >
 > **给 DSH 子代理装一个「自动推理档位」**：每个子代理按任务书难度自动选择 reasoning effort（off → minimal → low → medium → high → xhigh → max），主会话完全不受影响。
 
@@ -94,6 +96,13 @@ node .\selftest.mjs          # 79/79
 node .\stats.mjs --suggest   # 看一眼分布与建议
 npm pack --dry-run           # 确认包里只有代码/文档，没有日志
 ```
+
+## 1.3.1（正式发布）
+
+- npm：`auto-effort@1.3.1` 已发布（https://www.npmjs.com/package/auto-effort）；
+- GitHub：https://github.com/q2560080107/auto-effort（含 `v1.3.0` / `v1.3.1` tag、Actions 自动发版 workflow）；
+- `package.json` 补 `homepage` / `repository` / `bugs`，npm 页面可直接跳源码仓库；
+- DSH 插件市场索引：`market/index.json` 已指向该版本。
 
 ## 1.3.0（发布准备）
 
