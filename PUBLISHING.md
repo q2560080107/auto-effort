@@ -7,6 +7,8 @@
 3. **DSH 插件市场索引**：把 `market/index.json` 挂到任意 https 地址，用户在 DSH「插件市场」里添加该索引 URL 就能看到并一键安装。
 
 > 需要你本人提供的凭据（我无法代做）：`npm login`（或 `NPM_TOKEN`）、GitHub 登录（PAT 或 `gh auth login`）。
+>
+> **投稿硬性要求（工作区 AGENTS.md 规则 5）**：向 awesome-dsh-plugin / dsh-plugin.org 等市场投稿时，必须附**至少 1 张真实测试证据图**（DSH 界面截图、终端自检输出截图或运行日志截图），放在 `docs/submission/` 并在 PR/Issue 的「截图 / 演示」一栏引用；没有测试图不投稿。
 
 ## 0. 发布前检查
 
@@ -17,6 +19,13 @@ node status.mjs            # 版本/自检/健康巡检
 node install.mjs --check   # profile 安装完整
 npm pack --dry-run         # 确认包里只有代码/文档/许可证，没有日志
 ```
+
+### 0.1 测试证据图（投稿前必须）
+
+1. 跑一次真实测试并截图，推荐顺序：DSH 界面实际效果 → 终端 `node selftest.mjs` / `node status.mjs` 输出 → 运行日志片段；
+2. 图中要能看出：**插件名/版本 + 执行的命令 + 结果**（如 `断言 84 条，通过 84 条`、`加载自检 ✔`、`在线更新 ✔`）；
+3. 保存到 `docs/submission/auto-effort-<场景>.png`，并在 README「测试证据」一节、awesome PR 描述、dsh-plugin.org Issue 的「截图 / 演示」栏目引用原始 GitHub 链接；
+4. 禁止出现 API Key / token / cookie / 完整任务正文；任务书内容必须打码或改用合成示例。
 
 版本号：改 `package.json` 的 `version` 与 `index.js` 的 `VERSION`（两处保持一致），
 再更新 `market/index.json` 里对应版本（见第 3 步）。
@@ -111,4 +120,5 @@ git push origin v1.3.0
 
 - **dsh-plugin.org：已收录** — 详情页 https://dsh-plugin.org/zh/plugins/q2560080107/auto-effort（Issue #1078 已关闭，维护者确认符合条件，下一轮扫描进入目录）；有 npm 包，可进入 DSH 内「插件中心」。
 - **awesome-dsh-plugin：PR #22258 审核中** — Submission gate 唯一失败原因是仓库年龄 0.1 天 < 1 天；仓库创建于 2026-12-10T13:28:44Z，预计 2026-12-11T13:28:44Z（本地 21:28）后自动转绿，无需重新提交。
+- **测试证据图（规则 5）**：`docs/submission/auto-effort-selftest.png`（自检 84/84 + status 加载状态 + 最近定档日志），已加入 README「测试证据」一栏；下次更新 PR/Issue 时附 GitHub 原始链接。
 - npm：auto-effort@1.3.1 为 latest。

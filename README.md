@@ -20,6 +20,12 @@ dsh plugin --profile web add auto-effort
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
+## 测试证据
+
+![AutoEffort 自检与加载状态](docs/submission/auto-effort-selftest.png)
+
+真实本机测试输出（`node selftest.mjs` → 84/84 通过；`node status.mjs` → v1.3.1 已加载、自检/健康巡检通过、在线更新最新；最近 3 条子代理定档日志）。
+
 ## 产品介绍
 
 **一句话**：让子代理「该省省、该狠狠」——读文件、列函数这类任务自动降到低档，架构设计、复杂重构自动给到高档。对外分享时英文名就叫 **AutoEffort**（包标识 `auto-effort`）。
