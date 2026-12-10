@@ -91,3 +91,12 @@ git push origin v1.3.0
 
 - 修复：patch（1.3.x）；兼容层/新特性：minor（1.4.0）；破坏性变更：major（2.0.0）。
 - 每次发版同步：`package.json.version`、`index.js VERSION`、`market/index.json`、README 变更记录。
+
+## 发布状态（2026-12-10）
+
+- npm：uto-effort@1.3.0、uto-effort@1.3.1 已发布（latest=1.3.1）；
+- GitHub：仓库 https://github.com/q2560080107/auto-effort public，tag 1.3.0 / 1.3.1 已推送；
+- Actions：NPM_TOKEN secret 已配置（加密写入），workflow_dispatch 跑通（结论 success）；
+  旧版本 tag 的失败运行已删除。以后推 * tag：跑自检 → 若版本已存在则跳过 → 否则 npm publish。
+- DSH 市场索引：https://raw.githubusercontent.com/q2560080107/auto-effort/main/market/index.json
+- 安全提醒：当前 NPM_TOKEN 为 bypass-2FA token（7 天有效），建议到期前改用 npm Trusted Publishing（OIDC）。
