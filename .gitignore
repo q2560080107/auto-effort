@@ -1,0 +1,21 @@
+# 运行时日志（默认写在插件目录，不要提交）
+*.log
+*.log.1
+!package-lock.json
+
+# 持久化状态（decided + 能力缓存，含会话 id，不要提交）
+.auto-effort-state.json
+.auto-effort-state.json.tmp
+.dsh-subagent-effort-state.json
+.dsh-subagent-effort-state.json.tmp
+
+# 依赖与打包产物
+node_modules/
+dist/
+*.tgz
+*.zip
+
+# 本地临时文件
+*.tmp
+.DS_Store
+Thumbs.db

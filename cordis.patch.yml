@@ -1,0 +1,28 @@
+# 自动调节子代理推理强度（AutoEffort）：只按难度接管子代理的 reasoning effort，主会话永远不动。
+- insert:
+    - id: dsh-subagent-effort
+      name: auto-effort
+      config:
+        enabled: true
+        onlySubagents: true        # 只管子代理，主会话不动（代码里是硬边界）
+        minEffort: minimal         # 子代理最低档
+        maxEffort: max
+        fallbackEffort: medium     # 拿不到任务书文本时的兜底档
+        seededScoring: true        # fork/续跑也按任务书打分（只降不升）
+        seededMinChars: 16         # 任务书短于该字数视为「继续」，保持继承档
+        continuationKeep: true     # 断点续接类消息保持继承档，不重新定档
+        taskTypeCaps: true         # 调研/评审类任务默认封顶 high（有实现动词则不封顶）
+        log: true
+        logMaxBytes: 4194304       # 单个日志文件轮转上限（字节，默认 4MB）
+        logHeadChars: 0            # 日志里任务书摘要长度（0 = 不写正文；排障可设 160）
+        persist: true              # decided/能力缓存落盘，热重载后不重复定档
+        compatFallback: true       # inbox 钩子缺失时，从会话消息取任务书做兼容回退
+        updateCheck: true          # 启动时异步检查 npm latest
+        # updateUrl: https://registry.npmjs.org/auto-effort/latest
+        healthCheck: true          # 进程内静默健康巡检（只写 boot.log，不进会话）
+        healthEveryMinutes: 30     # 健康巡检间隔（分钟）
+        # thresholds: { high: 3, max: 6 }   # 可选：自定义「分数→档位」阈值
+        # 环境变量覆盖（重启生效）：DSH_SUBAGENT_EFFORT_{ENABLED,MIN,MAX,FALLBACK,
+        #   SEEDED_SCORING,SEEDED_MIN_CHARS,LOG,LOG_MAX_BYTES,LOG_HEAD_CHARS,
+        #   HEALTH_CHECK,HEALTH_EVERY_MINUTES,PERSIST,COMPAT_FALLBACK,UPDATE_CHECK,
+        #   TASK_TYPE_CAPS,THRESHOLDS,CONTINUATION_KEEP}

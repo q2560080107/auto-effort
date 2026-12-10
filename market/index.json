@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "title": {
+    "en": "AutoEffort plugins",
+    "zh": "AutoEffort 插件"
+  },
+  "description": {
+    "en": "Plugins maintained by the AutoEffort project.",
+    "zh": "AutoEffort 项目维护的插件。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools",
+          "zh": "工具"
+        }
+      }
+    },
+    "labels": {
+      "subagent": {
+        "title": {
+          "en": "Subagent",
+          "zh": "子代理"
+        }
+      },
+      "efficiency": {
+        "title": {
+          "en": "Efficiency",
+          "zh": "效率"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "auto-effort",
+      "title": {
+        "en": "AutoEffort",
+        "zh": "自动调节子代理推理强度"
+      },
+      "description": {
+        "en": "Automatically tune reasoning effort for DSH subagents by task difficulty; main sessions stay untouched.",
+        "zh": "按任务书难度自动调节 DSH 子代理的推理强度，主会话完全不受影响。"
+      },
+      "author": "AutoEffort",
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "cordis",
+          "deepseek-harness",
+          "subagent",
+          "subagent-effort",
+          "reasoning-effort"
+        ],
+        "labels": [
+          "subagent",
+          "efficiency"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.3.0",
+          "publishTimestamp": 1796907037,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

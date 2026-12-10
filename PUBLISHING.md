@@ -1,0 +1,89 @@
+# 发布与投稿指南（维护者用）
+
+本插件（AutoEffort / 包名 `auto-effort`）可以发到三类「市场」：
+
+1. **npm**：用户 `pnpm/npm` 安装、DSH 插件管理器从 npm 安装/更新；
+2. **GitHub**：源码仓库 + Release（npm 不可用时的 git 安装源）；
+3. **DSH 插件市场索引**：把 `market/index.json` 挂到任意 https 地址，用户在 DSH「插件市场」里添加该索引 URL 就能看到并一键安装。
+
+> 需要你本人提供的凭据（我无法代做）：`npm login`（或 `NPM_TOKEN`）、GitHub 登录（PAT 或 `gh auth login`）。
+
+## 0. 发布前检查
+
+```powershell
+cd C:\Users\XQW\source\repos\DSH插件\自动调节子代理推理强度
+node selftest.mjs          # 84/84
+node status.mjs            # 版本/自检/健康巡检
+node install.mjs --check   # profile 安装完整
+npm pack --dry-run         # 确认包里只有代码/文档/许可证，没有日志
+```
+
+版本号：改 `package.json` 的 `version` 与 `index.js` 的 `VERSION`（两处保持一致），
+再更新 `market/index.json` 里对应版本（见第 3 步）。
+
+## 1. 发布到 npm
+
+```powershell
+npm login                  # 只需一次；或设置 NPM_TOKEN
+npm whoami                 # 确认已登录且是 auto-effort 的 owner
+npm publish --access public
+```
+
+- 包名 `auto-effort` 目前是空闲的（已确认 registry 404）；发布后即占用，请尽快认领。
+- 若名称被占用：改 `package.json` 的 `name`（如 `@yourname/auto-effort`），
+  同时更新 `index.js` 的 `DEFAULT_UPDATE_URL`、`update.mjs` 的 `DEFAULT_URL`、`market/index.json`。
+- 发布后验证：
+  `npm view auto-effort version` 应等于当前版本；插件启动日志应出现 `update-ok`（而不是 `update-check-failed`）。
+
+## 2. 发布到 GitHub
+
+仓库建议名：`auto-effort`（或 `AutoEffort`）。本地仓库已初始化并提交（见终端输出）。
+首次推送：
+
+```powershell
+git remote add origin https://github.com/<你的账号>/auto-effort.git
+git push -u origin main
+git tag v1.3.0
+git push origin v1.3.0
+```
+
+然后在仓库 Settings 里确认：
+- 仓库公开（public）；
+- 建议加 Topics：`deepseek-harness`、`dsh`、`cordis`、`subagent`、`reasoning-effort`。
+
+可选的补充（把占位换成真实 URL 后重新 `npm publish` / 更新索引）：
+`package.json` 增加 `homepage`、`repository`；`market/index.json` 增加 `homepage`/`repository`。
+
+## 3. 投稿到 DSH 插件市场（索引格式 1）
+
+`market/index.json` 已是 DSH 市场索引 **format 1**，内容指向 npm 上的 `auto-effort@<版本>`。发布步骤：
+
+1. 把 `market/index.json` 放到任意 https 静态地址：
+   - 最简单：推 GitHub 后用 raw 地址，例如
+     `https://raw.githubusercontent.com/<你的账号>/auto-effort/main/market/index.json`
+   - 或者自己域名/对象存储（必须 https、无鉴权）。
+2. 在 DSH **设置 → 插件市场 → 索引源** 里添加这个 URL；
+3. 用户在「发现」里即可看到 AutoEffort，点击安装（内部按 `auto-effort@版本` 从 npm 安装）；
+4. 发新版本时：改 `market/index.json` 的版本与 `publishTimestamp`，push 覆盖索引文件即可。
+
+如果用户是直接装 bundle（不经索引）：
+
+```text
+插件管理器 → 安装 bundle → spec: auto-effort@1.3.0
+```
+
+## 4. 发版后用户怎么更新
+
+1. **插件管理器**：从 npm/索引检测到新版本后更新（推荐）；
+2. **便捷脚本**（源码/junction 用户）：
+   ```powershell
+   node update.mjs --check   # 当前 vs 最新
+   node update.mjs --apply   # 下载覆盖代码，保留日志/状态
+   ```
+   之后在 DSH 里对插件 disable → enable 热重载（或重启）。
+3. 插件启动时会自动检查 npm latest（`updateCheck`），`status.mjs` 会显示「⬆ 发现新版本」。
+
+## 5. 版本策略
+
+- 修复：patch（1.3.x）；兼容层/新特性：minor（1.4.0）；破坏性变更：major（2.0.0）。
+- 每次发版同步：`package.json.version`、`index.js VERSION`、`market/index.json`、README 变更记录。

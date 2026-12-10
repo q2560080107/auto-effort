@@ -1,0 +1,43 @@
+{
+  "name": "auto-effort",
+  "displayName": "AutoEffort",
+  "version": "1.3.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node selftest.mjs",
+    "status": "node status.mjs",
+    "stats": "node stats.mjs",
+    "report": "node status.mjs && node stats.mjs --suggest",
+    "update": "node update.mjs --check",
+    "setup": "node install.mjs",
+    "teardown": "node install.mjs --uninstall"
+  },
+  "description": "自动调节子代理推理强度（AutoEffort）：按每个子代理任务书的难度自动选择 reasoning effort，主会话完全不受影响。",
+  "descriptionEn": "AutoEffort: automatically tune reasoning effort for DSH subagents by task difficulty, leaving main sessions untouched.",
+  "keywords": ["dsh", "cordis", "deepseek-harness", "subagent", "subagent-effort", "reasoning-effort"],
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "status.mjs",
+    "install.mjs",
+    "stats.mjs",
+    "selftest.mjs",
+    "update.mjs"
+  ],
+  "update": {
+    "url": "https://registry.npmjs.org/auto-effort/latest"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
