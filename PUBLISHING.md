@@ -144,3 +144,8 @@ pm test |
 | dsh-plugin-shop / DSH-Plugins-Marketplace 等应用内市场 | 自动抓 GitHub topic | 🔁 自动 |
 
 投稿纪律：均附 docs/submission/auto-effort-selftest.png 测试证据（工作区规则 5）。
+
+## 编码注意（2026-12-11 修正）
+
+- 通过 API 提交中文标题/正文时，PowerShell 5.1 的 here-string 会被按 ANSI 编码发送，导致中文变 `?`（dsh.so #39、dshbase #370、dshmarketplace #34 首次提交均中招，已用 Node/UTF-8 方式 PATCH 修正）。
+- 后续投稿统一：写 UTF-8 `.mjs` 脚本用 `fetch + JSON.stringify` 发送，或读 UTF-8 文件后提交；提交后复查是否含连续 `?` 或 `�`。
